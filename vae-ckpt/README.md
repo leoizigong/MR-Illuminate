@@ -1,0 +1,1 @@
+Please place `main-epoch=00-step=7000.ckpt` from [QuadPrior checkpoint folder](https://drive.google.com/drive/folders/1QysKcHopXn8knuF41N6Oz8eT_uHM63cn).

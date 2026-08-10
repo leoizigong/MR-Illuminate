@@ -1,0 +1,1 @@
+GT images are provided for paired (supervised) data.
