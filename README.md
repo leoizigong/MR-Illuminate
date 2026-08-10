@@ -25,7 +25,7 @@
 
 
 ## :mega: Updates
-:star: **08/11/2026**: Code is released.
+:star: **08/10/2026**: Code is released.
 
 
 
