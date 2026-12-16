@@ -1,0 +1,46 @@
+{
+  "idea": "对低照增强反演阶段和采样阶段的同时间步、同层自注意力，检查输出全量替换条件，按需跳过采样时即将被覆盖的注意力计算，以逐像素等价作为验收条件。",
+  "topic": "low light image enhancement",
+  "seeds": [
+    "diffusion",
+    "DDIM inversion",
+    "attention injection",
+    "color constancy",
+    "AdaIN"
+  ],
+  "neighbors": [
+    "diffusion models",
+    "image editing",
+    "diffusion inversion"
+  ],
+  "features": {
+    "反演": [
+      "DDIM inversion",
+      "inversion",
+      "reverse process"
+    ],
+    "注意力替换": [
+      "attention injection",
+      "self attention injection",
+      "feature injection",
+      "feature replacement"
+    ],
+    "缓存": [
+      "feature caching",
+      "attention cache",
+      "activation caching",
+      "reuse"
+    ],
+    "跳算": [
+      "skip computation",
+      "redundant computation",
+      "skipping",
+      "acceleration"
+    ],
+    "等价性": [
+      "lossless",
+      "exact",
+      "equivalent"
+    ]
+  }
+}

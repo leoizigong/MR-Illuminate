@@ -1,0 +1,188 @@
+title,url,year,groups,words,sources,inversion,injection,reuse,skip,exact,llie,priority
+AdaDiffSR: Adaptive Region-aware Dynamic Acceleration Diffusion Model for Real-World Image Super-Resolution,https://arxiv.org/abs/2410.17752v1,2024,efficiency,feature injection,arXiv,0,1,0,1,0,0,5
+DisCa: Accelerating Video Diffusion Transformers with Distillation-Compatible Learnable Feature Caching,https://arxiv.org/abs/2602.05449v3,2026,evidence,acceleration / feature caching / lossless,arXiv,0,0,1,1,1,0,3
+From Reusing to Forecasting: Accelerating Diffusion Models with TaylorSeers,https://arxiv.org/abs/2503.06923v2,2025,efficiency / evidence,acceleration / feature caching / lossless,arXiv,0,0,1,1,1,0,3
+LinCa: Accelerating Diffusion Models via Learnable Decomposed Feature Caching,https://arxiv.org/abs/2608.17973v1,2026,efficiency / evidence,acceleration / feature caching / lossless,Crossref / arXiv,0,0,1,1,1,0,3
+Accelerating Diffusion Models via Equal-Risk Caching,https://doi.org/10.1007/978-3-032-37044-0_11,2026,efficiency / evidence,,Crossref,0,0,1,1,0,0,2
+Accelerating Frequency Domain Diffusion Models with Error-Feedback Event-Driven Caching,https://arxiv.org/abs/2604.22901v2,2026,evidence,feature caching,arXiv,0,0,1,1,0,0,2
+Back-projection Residual Low-light Image Enhancement Network with Color Correction Matrix,https://doi.org/10.1109/icpeca56706.2023.10075845,2023,efficiency,,Crossref,0,0,1,0,0,1,2
+CAPformer: Compression-Aware Pre-trained Transformer for Low-Light Image Enhancement,https://arxiv.org/abs/2407.07056v2,2024,evidence,lossless,arXiv,0,0,0,0,1,1,2
+Cache Me if You Can: Accelerating Diffusion Models through Block Caching,https://doi.org/10.1109/cvpr52733.2024.00594,2024,efficiency,,Crossref,0,0,1,1,0,0,2
+CacheParallel: Comprehensively Exploring Multi-level Acceleration for Diffusion Models,https://doi.org/10.1145/3770743.3804252,2026,efficiency,,Crossref,0,0,1,1,0,0,2
+Cached Adaptive Token Merging: Dynamic Token Reduction and Redundant Computation Elimination in Diffusion Model,https://arxiv.org/abs/2501.00946v1,2025,efficiency,redundant computation,arXiv,0,0,1,1,0,0,2
+Compute Only 16 Tokens in One Timestep: Accelerating Diffusion Transformers with Cluster-Driven Feature Caching,https://arxiv.org/abs/2509.10312v1,2025,evidence,acceleration / feature caching,arXiv,0,0,1,1,0,0,2
+DeepCache: Accelerating Diffusion Models for Free,https://arxiv.org/abs/2312.00858v2,2023,efficiency,,arXiv,0,0,1,1,0,0,2
+Fast Cross-Domain Image Composition via One-Step Inversion,https://arxiv.org/abs/2612.17929v1,2026,evidence,attention injection / inversion,arXiv,1,1,0,0,0,0,2
+FreqCa: Accelerating Diffusion Models via Frequency-Aware Caching,https://arxiv.org/abs/2510.08669v1,2025,evidence,feature caching / skipping,arXiv,0,0,1,1,0,0,2
+LESA: Learnable Stage-Aware Predictors for Diffusion Model Acceleration,https://arxiv.org/abs/2602.20497v3,2026,evidence,acceleration / feature caching,arXiv,0,0,1,1,0,0,2
+LearniBridge: Learnable Calibration of Feature Caching for Diffusion Models Acceleration,https://arxiv.org/abs/2606.26778v1,2026,evidence,acceleration / feature caching,arXiv,0,0,1,1,0,0,2
+Low light image enhancement using curvelet transform and iterative back projection,https://doi.org/10.1038/s41598-023-27838-3,2023,efficiency,,Crossref,0,0,1,0,0,1,2
+Low-Light Image Enhancement via Adaptive Self-Reinforced Retinex Projection Model,https://doi.org/10.1109/access.2026.3732044,2026,efficiency,,Crossref,0,0,1,0,0,1,2
+Low-Light Image Enhancement via Self-Reinforced Retinex Projection Model,https://doi.org/10.1109/tmm.2022.3162493,2023,efficiency,,Crossref,0,0,1,0,0,1,2
+Model Reveals What to Cache: Profiling-Based Feature Reuse for Video Diffusion Models,https://arxiv.org/abs/2504.03140v2,2025,evidence,acceleration / feature caching / reuse,arXiv,0,0,1,1,0,0,2
+Morse: Dual-Sampling for Lossless Acceleration of Diffusion Models,https://arxiv.org/abs/2506.18251v2,2025,efficiency,lossless,arXiv,0,0,0,1,1,0,2
+OTCache: Optimal Transport for Geometry-Aware Caching in Diffusion Models,https://doi.org/10.1007/978-3-032-37467-7_18,2026,efficiency / evidence,redundant computation,Crossref / arXiv,0,0,1,1,0,0,2
+OmniCache: Multidimensional Hierarchical Feature Caching For Diffusion Models,https://arxiv.org/abs/2607.23844v1,2026,efficiency / evidence,feature caching / feature reuse / redundant computation / reuse,arXiv,0,0,1,1,0,0,2
+Real-World Image Variation by Aligning Diffusion Inversion Chain,https://arxiv.org/abs/2305.18729v3,2023,efficiency / evidence,attention injection / inversion / self attention injection,arXiv,1,1,0,0,0,0,2
+SceneTextStylizer: A Training-Free Scene Text Style Transfer Framework with Diffusion Model,https://arxiv.org/abs/2510.10910v1,2025,efficiency,feature injection / inversion,arXiv,1,1,0,0,0,0,2
+Self-Supervised Non-Uniform Low-Light Image Enhancement Combining Image Inversion and Exposure Fusion,https://doi.org/10.3390/electronics12214445,2023,evidence,inversion,Crossref,1,0,0,0,0,1,2
+SteeringDiffusion: A Bottlenecked Activation Control Interface for Diffusion Models,https://arxiv.org/abs/2605.01653v1,2026,efficiency,ddim inversion / exact / inversion,arXiv,1,0,0,0,1,0,2
+ULBPNet: Low-light image enhancement using U-shaped lightening back-projection,https://doi.org/10.1016/j.knosys.2023.111099,2023,efficiency,,Crossref,0,0,1,0,0,1,2
+A Smart System for Low-Light Image Enhancement with Color Constancy and Detail Manipulation in Complex Light Environments,https://doi.org/10.3390/sym10120718,2018,evidence,,Crossref,0,0,0,0,0,1,1
+A Traditional Approach for Color Constancy and Color Assimilation Illusions with Its Applications to Low-Light Image Enhancement,https://doi.org/10.1007/s11263-025-02595-0,2026,evidence,,Crossref,0,0,0,0,0,1,1
+AFFLIE: Adaptive feature fusion for low-light image enhancement,https://doi.org/10.1016/j.displa.2026.103340,2026,evidence,,Crossref,0,0,0,0,0,1,1
+AdaDiff: Accelerating Diffusion Models Through Step-Wise Adaptive Computation,https://doi.org/10.1007/978-3-031-72986-7_5,2024,efficiency,,Crossref,0,0,0,1,0,0,1
+AdaptDiff: Adaptive diffusion learning for low-light image enhancement,https://doi.org/10.1016/j.cviu.2025.104439,2025,evidence,,Crossref,0,0,0,0,0,1,1
+Adaptive Guidance: Training-free Acceleration of Conditional Diffusion Models,https://doi.org/10.1609/aaai.v39i2.32192,2025,efficiency,,Crossref,0,0,0,1,0,0,1
+"Advancements in Diffusion Models for Image Generation: A Comparative Analysis of DDPM, LDM, and DDIM",https://doi.org/10.54254/2755-2721/104/20241184,2024,efficiency,,Crossref,1,0,0,0,0,0,1
+Adversarially Regularized Low-Light Image Enhancement,https://doi.org/10.1007/978-3-031-53305-1_18,2024,evidence,,Crossref,0,0,0,0,0,1,1
+Animate Anyone 2: High-Fidelity Character Image Animation with Environment Affordance,https://arxiv.org/abs/2502.06145v1,2025,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+Attention U-Net for Low Light Image Enhancement,https://doi.org/10.1109/iccubea58933.2023.10392067,2023,evidence,,Crossref,0,0,0,0,0,1,1
+Attention-Based Network For Low-Light Image Enhancement,https://doi.org/10.1109/icme46284.2020.9102774,2020,evidence,,Crossref,0,0,0,0,0,1,1
+AttentionDrag: Exploiting Latent Correlation Knowledge in Pre-trained Diffusion Models for Image Editing,https://arxiv.org/abs/2506.13301v1,2025,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+AttnFusion: gated cross-attention for fine-grained visual injection in latent diffusion models,https://doi.org/10.1117/12.3120123,2026,efficiency / evidence,,Crossref,0,1,0,0,0,0,1
+Back-Projection Diffusion: Solving the wideband inverse scattering problem with diffusion models,https://doi.org/10.1016/j.cma.2025.118036,2025,efficiency,,Crossref,0,0,1,0,0,0,1
+Better Inversion of Diffusion Models for Generative Steganography,https://doi.org/10.1145/3785353.3815088,2026,efficiency,inversion,Crossref,1,0,0,0,0,0,1
+Beyond Masked and Unmasked: Discrete Diffusion Models via Partial Masking,https://arxiv.org/abs/2505.18495v2,2025,efficiency,redundant computation,arXiv,0,0,0,1,0,0,1
+CAPTAIN: Semantic Feature Injection for Memorization Mitigation in Text-to-Image Diffusion Models,https://arxiv.org/abs/2512.10655v1,2025,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models,https://arxiv.org/abs/2406.08070v2,2024,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Ca2-VDM: Efficient Autoregressive Video Diffusion Model with Causal Generation and Cache Sharing,https://arxiv.org/abs/2411.16375v2,2024,efficiency,,arXiv,0,0,1,0,0,0,1
+Cambricon-D: Full-Network Differential Acceleration for Diffusion Models,https://doi.org/10.1109/isca59077.2024.00070,2024,efficiency,,Crossref,0,0,0,1,0,0,1
+Chain-of-Trajectories: Unlocking the Intrinsic Generative Optimality of Diffusion Models via Graph-Theoretic Planning,https://arxiv.org/abs/2603.14704v1,2026,efficiency,redundant computation,arXiv,0,0,0,1,0,0,1
+Channel Self-Attention Based Low-Light Image Enhancement Network,https://doi.org/10.1016/j.cag.2024.103921,2024,evidence,,Crossref,0,0,0,0,0,1,1
+Channel splitting attention network for low‐light image enhancement,https://doi.org/10.1049/ipr2.12418,2022,evidence,,Crossref,0,0,0,0,0,1,1
+Color-wise Attention Network for Low-light Image Enhancement,https://doi.org/10.1109/cvprw50498.2020.00261,2020,evidence,,Crossref,0,0,0,0,0,1,1
+Compositional Inversion for Stable Diffusion Models,https://doi.org/10.1609/aaai.v38i7.28565,2024,efficiency,inversion,Crossref,1,0,0,0,0,0,1
+Conditional attention guided normalizing flow for low-light image enhancement,https://doi.org/10.1016/j.neucom.2025.130196,2025,evidence,,Crossref,0,0,0,0,0,1,1
+Content-orthogonal projection for disentangled style transfer in diffusion models,https://doi.org/10.1007/s10489-026-07376-x,2026,efficiency,,Crossref,0,0,1,0,0,0,1
+DFlash: Block Diffusion for Flash Speculative Decoding,https://arxiv.org/abs/2602.06036v2,2026,efficiency,lossless,arXiv,0,0,0,0,1,0,1
+DIA: The Adversarial Exposure of Deterministic Inversion in Diffusion Models,https://arxiv.org/abs/2510.00778v1,2025,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Decoupled Low-Light Image Enhancement,https://doi.org/10.1145/3498341,2022,efficiency / evidence,,Crossref,0,0,0,0,0,1,1
+Denoising Diffusion Post-Processing for Low-Light Image Enhancement,https://arxiv.org/abs/2303.09627v2,2023,evidence,reverse process,Crossref / arXiv,0,0,0,0,0,1,1
+Detail-Preserving Diffusion Models for Low-Light Image Enhancement,https://doi.org/10.1109/tcsvt.2024.3502801,2025,evidence,,Crossref,0,0,0,0,0,1,1
+Diff-Retinex: Rethinking Low-light Image Enhancement with A Generative Diffusion Model,https://arxiv.org/abs/2308.13164v1,2023,evidence,,arXiv,0,0,0,0,0,1,1
+DiffLM: Controllable Synthetic Data Generation via Diffusion Language Models,https://arxiv.org/abs/2411.03250v2,2024,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+Diffusion Models for Image Generation Acceleration Techniques and Advances,https://doi.org/10.54254/2755-2721/2026.tj28950,2025,efficiency,,Crossref,0,0,0,1,0,0,1
+Directed color transfer for low-light image enhancement,https://doi.org/10.1016/j.dsp.2019.06.014,2019,evidence,,Crossref,0,0,0,0,0,1,1
+DreamMakeup: Face Makeup Customization using Latent Diffusion Models,https://arxiv.org/abs/2510.10918v1,2025,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Dynamic Video Generation: Shaping Video Generation Across Time and Space,https://arxiv.org/abs/2605.21042v2,2026,efficiency,lossless,arXiv,0,0,0,0,1,0,1
+EG4D: Explicit Generation of 4D Object without Score Distillation,https://arxiv.org/abs/2405.18132v1,2024,evidence,attention injection,arXiv,0,1,0,0,0,0,1
+EXION: Exploiting Inter- and Intra-Iteration Output Sparsity for Diffusion Models,https://arxiv.org/abs/2501.05680v1,2025,efficiency,skipping,arXiv,0,0,0,1,0,0,1
+Edge Guided Low-Light Image Enhancement,https://doi.org/10.1109/iciccs51141.2021.9432150,2021,evidence,,Crossref,0,0,0,0,0,1,1
+EditMGT: Unleashing Potentials of Masked Generative Transformers in Image Editing,https://arxiv.org/abs/2512.11715v2,2025,evidence,attention injection,arXiv,0,1,0,0,0,0,1
+Efficient Concept Unlearning in Latent Diffusion Models via Feature Caching,https://doi.org/10.1007/978-3-032-31920-3_37,2026,efficiency / evidence,feature caching,Crossref,0,0,1,0,0,0,1
+Event-Guided Attention Network for Low Light Image Enhancement,https://doi.org/10.1109/ijcnn54540.2023.10191272,2023,evidence,,Crossref,0,0,0,0,0,1,1
+Exemplar-guided low-light image enhancement,https://doi.org/10.1007/s00530-022-00913-x,2022,evidence,,Crossref,0,0,0,0,0,1,1
+FLUX-Text: A Simple and Advanced Diffusion Transformer Baseline for Scene Text Editing,https://arxiv.org/abs/2505.03329v4,2025,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+FREE: Uncertainty-Aware Autoregression for Parallel Diffusion Transformers,https://arxiv.org/abs/2511.20390v1,2025,efficiency,lossless,arXiv,0,0,0,0,1,0,1
+Fast Personalized Text-to-Image Syntheses With Attention Injection,https://arxiv.org/abs/2403.11284v1,2024,evidence,attention injection,arXiv,0,1,0,0,0,0,1
+FasterVD: On Acceleration of Video Diffusion Models,https://doi.org/10.24963/ijcai.2024/1044,2024,efficiency,,Crossref,0,0,0,1,0,0,1
+Feature Fusion Network for Low-Light Image Enhancement,https://doi.org/10.1088/1742-6596/2010/1/012117,2021,evidence,,Crossref,0,0,0,0,0,1,1
+Fusion-Based Low-Light Image Enhancement,https://doi.org/10.1007/978-3-031-27077-2_10,2023,evidence,,Crossref,0,0,0,0,0,1,1
+GIDM: Gradient Inversion of Federated Diffusion Models,https://doi.org/10.1007/978-3-032-00624-0_19,2025,efficiency,inversion,Crossref,1,0,0,0,0,0,1
+Gaussian Shading: Provable Performance-Lossless Image Watermarking for Diffusion Models,https://doi.org/10.1109/cvpr52733.2024.01156,2024,efficiency,lossless,Crossref,0,0,0,0,1,0,1
+Global Attention Retinex Network for Low Light Image Enhancement,https://doi.org/10.2139/ssrn.4207892,2022,evidence,,Crossref,0,0,0,0,0,1,1
+Gradient-Based Low-Light Image Enhancement,https://doi.org/10.1109/icce.2019.8662059,2019,efficiency / evidence,,Crossref,0,0,0,0,0,1,1
+Gradient-free Decoder Inversion in Latent Diffusion Models,https://doi.org/10.52202/079017-2639,2024,efficiency,inversion,Crossref,1,0,0,0,0,0,1
+HyperQuant: A Rate-Distortion-Optimal Quantization Pipeline for Large Language and Diffusion Models,https://arxiv.org/abs/2606.23406v1,2026,efficiency,lossless,arXiv,0,0,0,0,1,0,1
+Inversion-DPO: Precise and Efficient Post-Training for Diffusion Models,https://arxiv.org/abs/2507.11554v4,2025,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Inversion-based Style Transfer with Diffusion Models,https://doi.org/10.1109/cvpr52729.2023.00978,2023,efficiency,inversion,Crossref,1,0,0,0,0,0,1
+KANDiff: Low-light Image Enhancement Based on Diffusion Models,https://doi.org/10.1177/30504554251342571,2025,evidence,,Crossref,0,0,0,0,0,1,1
+LAP: Controlling Text-to-Image Diffusion Models via Latent Alternation Projection,https://doi.org/10.1109/tmm.2026.3703597,2026,efficiency,,Crossref,0,0,1,0,0,0,1
+LLDiffusion: Learning Degradation Representations in Diffusion Models for Low-Light Image Enhancement,https://arxiv.org/abs/2307.14659v1,2023,evidence,,arXiv,0,0,0,0,0,1,1
+LLaDA-o: An Effective and Length-Adaptive Omni Diffusion Model,https://arxiv.org/abs/2603.01068v1,2026,efficiency,redundant computation,arXiv,0,0,0,1,0,0,1
+LOW LIGHT IMAGE ENHANCEMENT BASED ON ATTENTION MAP,https://doi.org/10.56726/irjmets52525,2024,evidence,,Crossref,0,0,0,0,0,1,1
+Learning Color Representations for Low-Light Image Enhancement,https://doi.org/10.1109/wacv51458.2022.00098,2022,evidence,,Crossref,0,0,0,0,0,1,1
+Low Light Image Enhancement Using Color Transfer,https://doi.org/10.4271/2015-01-0312,2015,evidence,,Crossref,0,0,0,0,0,1,1
+Low-Light Image Enhancement Based on Bidirectional Feature Fusion,https://doi.org/10.1109/nnice64954.2025.11063796,2025,evidence,,Crossref,0,0,0,0,0,1,1
+Low-Light Image Enhancement Using Gamma Learning And Attention-Enabled Encoder-Decoder Networks,https://arxiv.org/abs/2510.22547v1,2025,evidence,,arXiv,0,0,0,0,0,1,1
+Low-Light Image Enhancement via Feature Restoration,https://doi.org/10.1109/icassp43922.2022.9747174,2022,evidence,,Crossref,0,0,0,0,0,1,1
+Low-Light Image Enhancement with Wavelet-based Diffusion Models,https://arxiv.org/abs/2306.00306v3,2023,evidence,,Crossref / arXiv,0,0,0,0,0,1,1
+Low-light Image Enhancement via CLIP-Fourier Guided Wavelet Diffusion,https://arxiv.org/abs/2401.03788v2,2024,evidence,,arXiv,0,0,0,0,0,1,1
+Low-light Image Enhancement with Color Space (Cielab),https://doi.org/10.5954/icarob.2025.os20-1,2025,evidence,,Crossref,0,0,0,0,0,1,1
+Low-light image enhancement based on GAN with attention mechanism and color Constancy,https://doi.org/10.1007/s11042-022-13335-8,2022,evidence,,Crossref,0,0,0,0,0,1,1
+Low-light image enhancement based on multilevel feature fusion,https://doi.org/10.1117/12.3092829,2025,evidence,,Crossref,0,0,0,0,0,1,1
+Low-light image enhancement by diffusion pyramid with residuals,https://doi.org/10.1016/j.jvcir.2021.103364,2021,evidence,,Crossref,0,0,0,0,0,1,1
+Low-light image enhancement using dual cross attention,https://doi.org/10.1016/j.engappai.2025.111501,2025,evidence,,Crossref,0,0,0,0,0,1,1
+Low-light image enhancement via multistage feature fusion network,https://doi.org/10.1117/1.jei.31.6.063050,2022,evidence,,Crossref,0,0,0,0,0,1,1
+MVOC: a training-free multiple video object composition method with diffusion models,https://arxiv.org/abs/2406.15829v1,2024,efficiency / evidence,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Magnetic Resonance Imaging Acceleration Using Diffusion Models:,https://doi.org/10.22456/2175-2745.150968,2026,efficiency,,Crossref,0,0,0,1,0,0,1
+Making Diffusion Models Practical: A Survey on Acceleration and Optimization,https://doi.org/10.20944/preprints202502.0779.v1,2025,efficiency,,Crossref,0,0,0,1,0,0,1
+"MotifFlow: Training-Free, Self-Contained Style Transfer from Color to Motif in Rectified Flow Transformers",https://arxiv.org/abs/2611.33371v2,2026,evidence,attention injection,arXiv,0,1,0,0,0,0,1
+Motion by Queries: Identity-Motion Trade-offs in Text-to-Video Generation,https://arxiv.org/abs/2412.07750v3,2024,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+Multi-Feature Guided Low-Light Image Enhancement,https://doi.org/10.3390/app11115055,2021,evidence,,Crossref,0,0,0,0,0,1,1
+Multi-Scale Feature Guided Low-Light Image Enhancement,https://doi.org/10.1109/icip42928.2021.9506785,2021,evidence,,Crossref,0,0,0,0,0,1,1
+Multi-feature learning for low-light image enhancement,https://doi.org/10.1117/12.2572880,2020,evidence,,Crossref,0,0,0,0,0,1,1
+OmniInsert: Mask-Free Video Insertion of Any Reference via Diffusion Transformer Models,https://arxiv.org/abs/2509.17627v1,2025,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+Orthogonal feature injection and multimodal conditioning for structure-preserving image editing in diffusion models,https://doi.org/10.1016/j.sigpro.2026.110756,2026,efficiency,feature injection,Crossref,0,1,0,0,0,0,1
+Overlapped Wavelet Diffusion for Low-Light Image Enhancement,https://arxiv.org/abs/2606.10280v1,2026,evidence,,Crossref / arXiv,0,0,0,0,0,1,1
+P-PatchDiff: Progressive Patch Diffusion Models for Low-light Image Enhancement,https://arxiv.org/abs/2609.01123v1,2026,evidence,,arXiv,0,0,0,0,0,1,1
+Pix2Video: Video Editing using Image Diffusion,https://arxiv.org/abs/2303.12688v1,2023,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+Poisson Informed Retinex Network for Extreme Low-Light Image Enhancement,https://arxiv.org/abs/2506.04470v3,2025,evidence,,arXiv,0,0,0,0,0,1,1
+Projection Regret: Reducing Background Bias for Novelty Detection via Diffusion Models,https://doi.org/10.52202/075280-0844,2023,efficiency,,Crossref,0,0,1,0,0,0,1
+Pyramid Diffusion Models For Low-light Image Enhancement,https://arxiv.org/abs/2305.10028v1,2023,evidence,reverse process,Crossref / arXiv,0,0,0,0,0,1,1
+Quality-aware low-light image enhancement,https://doi.org/10.1016/j.jvcir.2026.104992,2026,evidence,,Crossref,0,0,0,0,0,1,1
+RSP-Diffusion: Pyramid Residual Diffusion for Low-Light Image Enhancement,https://doi.org/10.2139/ssrn.6550920,2026,evidence,,Crossref,0,0,0,0,0,1,1
+ReCache: Learning Budget-Aware Caching Schedules for Diffusion Models via REINFORCE,https://arxiv.org/abs/2606.06060v1,2026,evidence,feature caching / reuse,arXiv,0,0,1,0,0,0,1
+RefDrop: Controllable Consistency in Image or Video Generation via Reference Feature Guidance,https://arxiv.org/abs/2405.17661v1,2024,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+Retinex-based Low-Light Image Enhancement,https://doi.org/10.1109/apsipaasc58517.2023.10317448,2023,efficiency / evidence,,Crossref,0,0,0,0,0,1,1
+RichControl: Structure- and Appearance-Rich Training-Free Spatial Control for Text-to-Image Generation,https://arxiv.org/abs/2507.02792v5,2025,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+SNR-Aware Low-light Image Enhancement,https://doi.org/10.1109/cvpr52688.2022.01719,2022,evidence,,Crossref,0,0,0,0,0,1,1
+SOYO: A Tuning-Free Approach for Video Style Morphing via Style-Adaptive Interpolation in Diffusion Models,https://arxiv.org/abs/2503.06998v1,2025,evidence,attention injection,arXiv,0,1,0,0,0,0,1
+Safe and Reliable Diffusion Models via Subspace Projection,https://doi.org/10.1109/tdsc.2026.3692493,2026,efficiency,,Crossref,0,0,1,0,0,0,1
+Shenbi: accelerating video diffusion models with INT8-attention,https://doi.org/10.1007/s11432-025-4915-9,2026,evidence,,Crossref,0,0,0,1,0,0,1
+Spatio-Spectral Feature Fusion for Low-Light Image Enhancement,https://doi.org/10.1109/lsp.2021.3118640,2021,evidence,,Crossref,0,0,0,0,0,1,1
+Stochastic Runge-Kutta Methods: Provable Acceleration of Diffusion Models,https://doi.org/10.1080/01621459.2026.2767170,2026,efficiency,,Crossref,0,0,0,1,0,0,1
+Structure-guided Diffusion Transformer for Low-Light Image Enhancement,https://arxiv.org/abs/2504.15054v1,2025,evidence,,arXiv,0,0,0,0,0,1,1
+Stylistic Attribute Control in Latent Diffusion Models,https://arxiv.org/abs/2605.02583v1,2026,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+TDS: Two Diffusion Streams for Low-Light Image Enhancement,https://doi.org/10.1109/csecs60003.2023.10428430,2023,evidence,,Crossref,0,0,0,0,0,1,1
+TINA: Text-Free Inversion Attack for Unlearned Text-to-Image Diffusion Models,https://arxiv.org/abs/2603.17828v1,2026,efficiency,bypass / ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Tactile-Assisted Low-Light Image Enhancement,https://doi.org/10.36227/techrxiv.177065779.97353273/v1,2026,efficiency / evidence,,Crossref,0,0,0,0,0,1,1
+There and Back Again: On the relation between Noise and Image Inversions in Diffusion Models,https://arxiv.org/abs/2410.23530v5,2024,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Think Before You Diffuse: Infusing Physical Rules into Video Diffusion,https://arxiv.org/abs/2505.21653v3,2025,evidence,attention injection,arXiv,0,1,0,0,0,0,1
+Training-free Content Injection using h-space in Diffusion Models,https://doi.org/10.1109/wacv57701.2024.00507,2024,efficiency,,Crossref,0,1,0,0,0,0,1
+Transferable diffusion transformer for low-light image enhancement,https://doi.org/10.1007/s00530-026-02330-w,2026,evidence,,Crossref,0,0,0,0,0,1,1
+Tune-A-Video: One-Shot Tuning of Image Diffusion Models for Text-to-Video Generation,https://arxiv.org/abs/2212.11565v2,2022,efficiency,ddim inversion / inversion,arXiv,1,0,0,0,0,0,1
+Unified Adaptive Quantization and Representation-Aware Caching for Diffusion Models,https://doi.org/10.1109/spcom71105.2026.11623033,2026,efficiency / evidence,,Crossref,0,0,1,0,0,0,1
+"Unified Editing of Panorama, 3D Scenes, and Videos Through Disentangled Self-Attention Injection",https://arxiv.org/abs/2405.16823v1,2024,evidence,attention injection / self attention injection,arXiv,0,1,0,0,0,0,1
+Unsupervised Low-light Image Enhancement with Generated Low-light Image Pairs,https://doi.org/10.65286/icic.v20i1.14419,2024,efficiency / evidence,,Crossref,0,0,0,0,0,1,1
+Unsupervised Low-light Image Enhancement with Lookup Tables and Diffusion Priors,https://arxiv.org/abs/2409.18899v1,2024,evidence,,arXiv,0,0,0,0,0,1,1
+VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping,https://arxiv.org/abs/2602.07835v2,2026,evidence,attention injection,arXiv,0,1,0,0,0,0,1
+ViD-GPT: Introducing GPT-style Autoregressive Generation in Video Diffusion Models,https://arxiv.org/abs/2406.10981v1,2024,efficiency,redundant computation,arXiv,0,0,0,1,0,0,1
+VideoMaker: Zero-shot Customized Video Generation with the Inherent Force of Video Diffusion Models,https://arxiv.org/abs/2412.19645v2,2024,efficiency,feature injection,arXiv,0,1,0,0,0,0,1
+Zero-Reference Lighting Estimation Diffusion Model for Low-Light Image Enhancement,https://arxiv.org/abs/2403.02879v3,2024,evidence,,arXiv,0,0,0,0,0,1,1
+Zero-Shot Low Light Image Enhancement with Diffusion Prior,https://arxiv.org/abs/2412.13401v4,2024,evidence,,arXiv,0,0,0,0,0,1,1
+AHFAControl: Adaptive Hierarchical Feature Aggregation for Controllable Diffusion Models,https://doi.org/10.1109/icme66108.2026.11791639,2026,efficiency,,Crossref,0,0,0,0,0,0,0
+AdaState: Self-Evolving Anchors for Streaming Video Generation,https://arxiv.org/abs/2605.30349v1,2026,efficiency,,arXiv,0,0,0,0,0,0,0
+Adversarial Attack via Latent Feature Attribution of Diffusion Models,https://doi.org/10.1007/s44196-026-01629-w,2026,efficiency,,Crossref,0,0,0,0,0,0,0
+Attention-Driven Training-Free Efficiency Enhancement of Diffusion Models,https://doi.org/10.1109/cvpr52733.2024.01522,2024,evidence,,Crossref,0,0,0,0,0,0,0
+Beyond Surface Statistics: Scene Representations in a Latent Diffusion Model,https://arxiv.org/abs/2306.05720v2,2023,efficiency,,arXiv,0,0,0,0,0,0,0
+Black-Box Watermark Removal Using Diffusion Models and Self-Attention Mechanisms,https://doi.org/10.1109/mind67540.2025.11351593,2025,efficiency,,Crossref,0,0,0,0,0,0,0
+COMPUTATION OF GREEKS FOR JUMP-DIFFUSION MODELS,https://doi.org/10.1142/s0219024915500399,2015,efficiency,,Crossref,0,0,0,0,0,0,0
+Can Language Models Learn While They Think? Testing Gradient Adaptation Across Architectures,https://arxiv.org/abs/2610.33025v1,2026,efficiency,,arXiv,0,0,0,0,0,0,0
+Coherent Video Inpainting Using Optical Flow-Guided Efficient Diffusion,https://arxiv.org/abs/2412.00857v3,2024,efficiency,,arXiv,0,0,0,0,0,0,0
+Denoising Diffusion Models are Good General Gaze Feature Learners,https://doi.org/10.24963/ijcai.2025/259,2025,efficiency,,Crossref,0,0,0,0,0,0,0
+DiffST: High-Level Style Feature Transfer Via Diffusion Models,https://doi.org/10.1109/cei60616.2023.10528070,2023,efficiency,,Crossref,0,0,0,0,0,0,0
+Diffusion Models Without Attention,https://doi.org/10.1109/cvpr52733.2024.00787,2024,efficiency / evidence,,Crossref,0,0,0,0,0,0,0
+Dynamic Dual-Output Diffusion Models,https://doi.org/10.1109/cvpr52688.2022.01119,2022,efficiency,,Crossref,0,0,0,0,0,0,0
+Efficient computation of the likelihood expansions for diffusion models,https://doi.org/10.1080/0740817x.2016.1200201,2016,efficiency,,Crossref,0,0,0,0,0,0,0
+Feature Machine Unlearning in Diffusion Models,https://doi.org/10.1007/978-981-95-6419-4_18,2026,efficiency / evidence,,Crossref,0,0,0,0,0,0,0
+Focal Guidance: Unlocking Controllability from Semantic-Weak Layers in Video Diffusion Models,https://arxiv.org/abs/2601.07287v1,2026,efficiency,,arXiv,0,0,0,0,0,0,0
+Generating Diverse Image Variations With Diffusion Models by Combining Intra-Image Self-Attention and Decoupled Cross-Attention,https://doi.org/10.1109/access.2024.3477734,2024,efficiency,,Crossref,0,0,0,0,0,0,0
+Heat Diffusion Models - Interpixel Attention Mechanism,https://doi.org/10.1007/978-3-032-31236-5_1,2026,efficiency / evidence,,Crossref,0,0,0,0,0,0,0
+ImageBreeder: Guiding Diffusion Models with Evolutionary Computation,https://doi.org/10.1145/3712256.3726439,2025,efficiency,,Crossref,0,0,0,0,0,0,0
+Improving Sample Quality of Diffusion Models Using Self-Attention Guidance,https://doi.org/10.1109/iccv51070.2023.00686,2023,efficiency,,Crossref,0,0,0,0,0,0,0
+Improving cell localization with attention-guided diffusion models,https://doi.org/10.1016/j.engappai.2025.113507,2026,efficiency / evidence,,Crossref,0,0,0,0,0,0,0
+Latent Feature-Guided Diffusion Models for Shadow Removal,https://doi.org/10.1109/wacv57701.2024.00426,2024,efficiency,,Crossref,0,0,0,0,0,0,0
+MotionFlow: Attention-Driven Motion Transfer in Video Diffusion Models,https://doi.org/10.1609/aaai.v40i10.37750,2026,evidence,,Crossref,0,0,0,0,0,0,0
+One-Way Ticket:Time-Independent Unified Encoder for Distilling Text-to-Image Diffusion Models,https://arxiv.org/abs/2505.21960v1,2025,efficiency,,arXiv,0,0,0,0,0,0,0
+PTQ-AttnDM: Self-Attention Enhanced Post-Training Quantisation for Diffusion Models,https://doi.org/10.2139/ssrn.5763886,2025,efficiency,,Crossref,0,0,0,0,0,0,0
+Rethinking Token Reduction for Diffusion Models via Output-Similarity-Awareness,https://doi.org/10.1007/978-3-032-37467-7_13,2026,efficiency,,Crossref,0,0,0,0,0,0,0
+SAT: Self-Attention Control for Diffusion Models Training,https://doi.org/10.1145/3607827.3616838,2023,efficiency / evidence,,Crossref,0,0,0,0,0,0,0
+Scale-wise Distillation of Diffusion Models,https://arxiv.org/abs/2503.16397v2,2025,efficiency,,arXiv,0,0,0,0,0,0,0
+Self-Guided Diffusion Models,https://doi.org/10.1109/cvpr52729.2023.01766,2023,efficiency,,Crossref,0,0,0,0,0,0,0
+Structure-Level Concept Erasure via Self-Attention Disruption in Diffusion Models,https://doi.org/10.1109/icicc71012.2026.11637551,2026,efficiency,,Crossref,0,0,0,0,0,0,0
+TFMQ-DM: Temporal Feature Maintenance Quantization for Diffusion Models,https://doi.org/10.1109/cvpr52733.2024.00703,2024,efficiency,,Crossref,0,0,0,0,0,0,0
+Tuning-Free Image Editing with Fidelity and Editability via Unified Latent Diffusion Model,https://arxiv.org/abs/2504.05594v1,2025,evidence,,arXiv,0,0,0,0,0,0,0
+Unsupervised Anatomical Feature Learning via Diffusion Models: Enhanced Medical Image Segmentation With Denoising Diffusion Probabilistic Models,https://doi.org/10.1109/access.2026.3758689,2026,efficiency,,Crossref,0,0,0,0,0,0,0
+Video DeltaNet: A Video-Native Hybrid Attention for Livestream Video Generation,https://arxiv.org/abs/2609.20744v3,2026,efficiency,,arXiv,0,0,0,0,0,0,0

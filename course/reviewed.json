@@ -1,0 +1,51 @@
+[
+  [
+    "原项目",
+    "MR. Illuminate · CVPR 2026",
+    "https://github.com/joshua-cho-story/MR-Illuminate/blob/013e013e0ab2112dfa5d43f2dc87d34aee4ee328/main_utils.py#L155-L174",
+    "上采样块的采样自注意力在合头后被已存结果覆盖，反演缓存和注意力替换均已有实现。",
+    "本次从被覆盖的写入反向追踪，省掉不影响最终值的运算。"
+  ],
+  [
+    "论文",
+    "Plug-and-Play Diffusion Features for Text-Driven Image-to-Image Translation",
+    "https://openaccess.thecvf.com/content/CVPR2023/html/Tumanyan_Plug-and-Play_Diffusion_Features_for_Text-Driven_Image-to-Image_Translation_CVPR_2023_paper.html",
+    "通过注入扩散特征和自注意力信息保持空间布局。",
+    "不能把特征注入本身当作创新。"
+  ],
+  [
+    "论文",
+    "Real-World Image Variation by Aligning Diffusion Inversion Chain",
+    "https://arxiv.org/abs/2305.18729",
+    "RIVAL 结合反演链、跨图像自注意力注入与逐步分布对齐。",
+    "跨图注入不一定完整覆盖采样结果，不能普遍省略采样注意力。"
+  ],
+  [
+    "论文",
+    "DiTFastAttn: Attention Compression for Diffusion Transformer Models",
+    "https://arxiv.org/abs/2406.08552",
+    "利用邻近时间步相似性和空间局部性等冗余压缩注意力。",
+    "本项目配对同一时间步反演与采样，不对相邻时间步作近似。"
+  ],
+  [
+    "预印本",
+    "FeatFix: Reuse What You Verify through Local Exact-Feature Correction for Faster Cached Diffusion Inference",
+    "https://arxiv.org/abs/2607.27842",
+    "重新利用验证时已有的精确特征修正局部预测。",
+    "精确特征复用已有先例。这里判定当前计算必被完全覆盖，且无额外验证前向。"
+  ],
+  [
+    "专利",
+    "CN118536554B",
+    "https://patents.google.com/patent/CN118536554B/zh",
+    "利用窗口注意力和全注意力之间的残差进行加速。",
+    "本实验不引入窗口近似，也不缓存两种注意力之间的残差。"
+  ],
+  [
+    "专利",
+    "US20260111733A1",
+    "https://patents.google.com/patent/US20260111733A1/en",
+    "按校准阶段的逐层误差决定缓存位置与时间。",
+    "本实验由单样本覆盖语义决定复用资格，无需阈值拟合。"
+  ]
+]

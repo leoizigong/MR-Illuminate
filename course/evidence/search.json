@@ -1,0 +1,1177 @@
+{
+  "date": "2026-12-16T13:20:29.943478+00:00",
+  "config": {
+    "idea": "对低照增强反演阶段和采样阶段的同时间步、同层自注意力，检查输出全量替换条件，按需跳过采样时即将被覆盖的注意力计算，以逐像素等价作为验收条件。",
+    "topic": "low light image enhancement",
+    "seeds": [
+      "diffusion",
+      "DDIM inversion",
+      "attention injection",
+      "color constancy",
+      "AdaIN"
+    ],
+    "neighbors": [
+      "diffusion models",
+      "image editing",
+      "diffusion inversion"
+    ],
+    "features": {
+      "反演": [
+        "DDIM inversion",
+        "inversion",
+        "reverse process"
+      ],
+      "注意力替换": [
+        "attention injection",
+        "self attention injection",
+        "feature injection",
+        "feature replacement"
+      ],
+      "缓存": [
+        "feature caching",
+        "attention cache",
+        "activation caching",
+        "reuse"
+      ],
+      "跳算": [
+        "skip computation",
+        "redundant computation",
+        "skipping",
+        "acceleration"
+      ],
+      "等价性": [
+        "lossless",
+        "exact",
+        "equivalent"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "topic": "low light image enhancement",
+      "term": "diffusion",
+      "reason": "核对主问题",
+      "added": 19,
+      "sources": {
+        "arXiv": 12,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "low light image enhancement",
+      "term": "DDIM inversion",
+      "reason": "核对主问题",
+      "added": 10,
+      "sources": {
+        "arXiv": 0,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "low light image enhancement",
+      "term": "attention injection",
+      "reason": "核对主问题",
+      "added": 10,
+      "sources": {
+        "arXiv": 0,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "low light image enhancement",
+      "term": "color constancy",
+      "reason": "核对主问题",
+      "added": 9,
+      "sources": {
+        "arXiv": 2,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "low light image enhancement",
+      "term": "AdaIN",
+      "reason": "核对主问题",
+      "added": 1,
+      "sources": {
+        "arXiv": 0,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "diffusion models",
+      "term": "attention injection",
+      "reason": "补查注意力替换，已有 0 条",
+      "added": 20,
+      "sources": {
+        "arXiv": 12,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "low light image enhancement",
+      "term": "feature caching",
+      "reason": "补查缓存，已有 0 条",
+      "added": 10,
+      "sources": {
+        "arXiv": 0,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "diffusion models",
+      "term": "feature caching",
+      "reason": "补查缓存，已有 0 条",
+      "added": 16,
+      "sources": {
+        "arXiv": 12,
+        "Crossref": 12
+      }
+    },
+    {
+      "topic": "low light image enhancement",
+      "term": "lossless",
+      "reason": "补查等价性，已有 3 条",
+      "added": 2,
+      "sources": {
+        "arXiv": 1,
+        "Crossref": 12
+      }
+    }
+  ],
+  "docs": [
+    {
+      "title": "Overlapped Wavelet Diffusion for Low-Light Image Enhancement",
+      "url": "https://arxiv.org/abs/2606.10280v1",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "arXiv",
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Diff-Retinex: Rethinking Low-light Image Enhancement with A Generative Diffusion Model",
+      "url": "https://arxiv.org/abs/2308.13164v1",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Pyramid Diffusion Models For Low-light Image Enhancement",
+      "url": "https://arxiv.org/abs/2305.10028v1",
+      "year": "2023",
+      "hits": {
+        "反演": [
+          "reverse process"
+        ]
+      },
+      "sources": [
+        "arXiv",
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Denoising Diffusion Post-Processing for Low-Light Image Enhancement",
+      "url": "https://arxiv.org/abs/2303.09627v2",
+      "year": "2023",
+      "hits": {
+        "反演": [
+          "reverse process"
+        ]
+      },
+      "sources": [
+        "arXiv",
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Zero-Shot Low Light Image Enhancement with Diffusion Prior",
+      "url": "https://arxiv.org/abs/2412.13401v4",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Structure-guided Diffusion Transformer for Low-Light Image Enhancement",
+      "url": "https://arxiv.org/abs/2504.15054v1",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Low-light Image Enhancement via CLIP-Fourier Guided Wavelet Diffusion",
+      "url": "https://arxiv.org/abs/2401.03788v2",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Zero-Reference Lighting Estimation Diffusion Model for Low-Light Image Enhancement",
+      "url": "https://arxiv.org/abs/2403.02879v3",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Unsupervised Low-light Image Enhancement with Lookup Tables and Diffusion Priors",
+      "url": "https://arxiv.org/abs/2409.18899v1",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "P-PatchDiff: Progressive Patch Diffusion Models for Low-light Image Enhancement",
+      "url": "https://arxiv.org/abs/2609.01123v1",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Low-Light Image Enhancement with Wavelet-based Diffusion Models",
+      "url": "https://arxiv.org/abs/2306.00306v3",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "arXiv",
+        "Crossref"
+      ]
+    },
+    {
+      "title": "LLDiffusion: Learning Degradation Representations in Diffusion Models for Low-Light Image Enhancement",
+      "url": "https://arxiv.org/abs/2307.14659v1",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Transferable diffusion transformer for low-light image enhancement",
+      "url": "https://doi.org/10.1007/s00530-026-02330-w",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "RSP-Diffusion: Pyramid Residual Diffusion for Low-Light Image Enhancement",
+      "url": "https://doi.org/10.2139/ssrn.6550920",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "TDS: Two Diffusion Streams for Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/csecs60003.2023.10428430",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "AdaptDiff: Adaptive diffusion learning for low-light image enhancement",
+      "url": "https://doi.org/10.1016/j.cviu.2025.104439",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "KANDiff: Low-light Image Enhancement Based on Diffusion Models",
+      "url": "https://doi.org/10.1177/30504554251342571",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low-light image enhancement by diffusion pyramid with residuals",
+      "url": "https://doi.org/10.1016/j.jvcir.2021.103364",
+      "year": "2021",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Detail-Preserving Diffusion Models for Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/tcsvt.2024.3502801",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Self-Supervised Non-Uniform Low-Light Image Enhancement Combining Image Inversion and Exposure Fusion",
+      "url": "https://doi.org/10.3390/electronics12214445",
+      "year": "2023",
+      "hits": {
+        "反演": [
+          "inversion"
+        ]
+      },
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Decoupled Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1145/3498341",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Unsupervised Low-light Image Enhancement with Generated Low-light Image Pairs",
+      "url": "https://doi.org/10.65286/icic.v20i1.14419",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Gradient-Based Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/icce.2019.8662059",
+      "year": "2019",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Quality-aware low-light image enhancement",
+      "url": "https://doi.org/10.1016/j.jvcir.2026.104992",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Adversarially Regularized Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1007/978-3-031-53305-1_18",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "SNR-Aware Low-light Image Enhancement",
+      "url": "https://doi.org/10.1109/cvpr52688.2022.01719",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Retinex-based Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/apsipaasc58517.2023.10317448",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Tactile-Assisted Low-Light Image Enhancement",
+      "url": "https://doi.org/10.36227/techrxiv.177065779.97353273/v1",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Exemplar-guided low-light image enhancement",
+      "url": "https://doi.org/10.1007/s00530-022-00913-x",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low-light image enhancement using dual cross attention",
+      "url": "https://doi.org/10.1016/j.engappai.2025.111501",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Attention-Based Network For Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/icme46284.2020.9102774",
+      "year": "2020",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "LOW LIGHT IMAGE ENHANCEMENT BASED ON ATTENTION MAP",
+      "url": "https://doi.org/10.56726/irjmets52525",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Attention U-Net for Low Light Image Enhancement",
+      "url": "https://doi.org/10.1109/iccubea58933.2023.10392067",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Channel splitting attention network for low‐light image enhancement",
+      "url": "https://doi.org/10.1049/ipr2.12418",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Color-wise Attention Network for Low-light Image Enhancement",
+      "url": "https://doi.org/10.1109/cvprw50498.2020.00261",
+      "year": "2020",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Channel Self-Attention Based Low-Light Image Enhancement Network",
+      "url": "https://doi.org/10.1016/j.cag.2024.103921",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Global Attention Retinex Network for Low Light Image Enhancement",
+      "url": "https://doi.org/10.2139/ssrn.4207892",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Event-Guided Attention Network for Low Light Image Enhancement",
+      "url": "https://doi.org/10.1109/ijcnn54540.2023.10191272",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Conditional attention guided normalizing flow for low-light image enhancement",
+      "url": "https://doi.org/10.1016/j.neucom.2025.130196",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Poisson Informed Retinex Network for Extreme Low-Light Image Enhancement",
+      "url": "https://arxiv.org/abs/2506.04470v3",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Low-Light Image Enhancement Using Gamma Learning And Attention-Enabled Encoder-Decoder Networks",
+      "url": "https://arxiv.org/abs/2510.22547v1",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Low-light image enhancement based on GAN with attention mechanism and color Constancy",
+      "url": "https://doi.org/10.1007/s11042-022-13335-8",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "A Traditional Approach for Color Constancy and Color Assimilation Illusions with Its Applications to Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1007/s11263-025-02595-0",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low Light Image Enhancement Using Color Transfer",
+      "url": "https://doi.org/10.4271/2015-01-0312",
+      "year": "2015",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "A Smart System for Low-Light Image Enhancement with Color Constancy and Detail Manipulation in Complex Light Environments",
+      "url": "https://doi.org/10.3390/sym10120718",
+      "year": "2018",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low-light Image Enhancement with Color Space (Cielab)",
+      "url": "https://doi.org/10.5954/icarob.2025.os20-1",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Learning Color Representations for Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/wacv51458.2022.00098",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Directed color transfer for low-light image enhancement",
+      "url": "https://doi.org/10.1016/j.dsp.2019.06.014",
+      "year": "2019",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Edge Guided Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/iciccs51141.2021.9432150",
+      "year": "2021",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Unified Editing of Panorama, 3D Scenes, and Videos Through Disentangled Self-Attention Injection",
+      "url": "https://arxiv.org/abs/2405.16823v1",
+      "year": "2024",
+      "hits": {
+        "注意力替换": [
+          "attention injection",
+          "self attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "MVOC: a training-free multiple video object composition method with diffusion models",
+      "url": "https://arxiv.org/abs/2406.15829v1",
+      "year": "2024",
+      "hits": {
+        "反演": [
+          "DDIM inversion",
+          "inversion"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "SOYO: A Tuning-Free Approach for Video Style Morphing via Style-Adaptive Interpolation in Diffusion Models",
+      "url": "https://arxiv.org/abs/2503.06998v1",
+      "year": "2025",
+      "hits": {
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Fast Personalized Text-to-Image Syntheses With Attention Injection",
+      "url": "https://arxiv.org/abs/2403.11284v1",
+      "year": "2024",
+      "hits": {
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "VFace: A Training-Free Approach for Diffusion-Based Video Face Swapping",
+      "url": "https://arxiv.org/abs/2602.07835v2",
+      "year": "2026",
+      "hits": {
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Think Before You Diffuse: Infusing Physical Rules into Video Diffusion",
+      "url": "https://arxiv.org/abs/2505.21653v3",
+      "year": "2025",
+      "hits": {
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "MotifFlow: Training-Free, Self-Contained Style Transfer from Color to Motif in Rectified Flow Transformers",
+      "url": "https://arxiv.org/abs/2611.33371v2",
+      "year": "2026",
+      "hits": {
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "EG4D: Explicit Generation of 4D Object without Score Distillation",
+      "url": "https://arxiv.org/abs/2405.18132v1",
+      "year": "2024",
+      "hits": {
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Fast Cross-Domain Image Composition via One-Step Inversion",
+      "url": "https://arxiv.org/abs/2612.17929v1",
+      "year": "2026",
+      "hits": {
+        "反演": [
+          "inversion"
+        ],
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Real-World Image Variation by Aligning Diffusion Inversion Chain",
+      "url": "https://arxiv.org/abs/2305.18729v3",
+      "year": "2023",
+      "hits": {
+        "反演": [
+          "inversion"
+        ],
+        "注意力替换": [
+          "attention injection",
+          "self attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "EditMGT: Unleashing Potentials of Masked Generative Transformers in Image Editing",
+      "url": "https://arxiv.org/abs/2512.11715v2",
+      "year": "2025",
+      "hits": {
+        "注意力替换": [
+          "attention injection"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Tuning-Free Image Editing with Fidelity and Editability via Unified Latent Diffusion Model",
+      "url": "https://arxiv.org/abs/2504.05594v1",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Diffusion Models Without Attention",
+      "url": "https://doi.org/10.1109/cvpr52733.2024.00787",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "AttnFusion: gated cross-attention for fine-grained visual injection in latent diffusion models",
+      "url": "https://doi.org/10.1117/12.3120123",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Heat Diffusion Models - Interpixel Attention Mechanism",
+      "url": "https://doi.org/10.1007/978-3-032-31236-5_1",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Improving cell localization with attention-guided diffusion models",
+      "url": "https://doi.org/10.1016/j.engappai.2025.113507",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "SAT: Self-Attention Control for Diffusion Models Training",
+      "url": "https://doi.org/10.1145/3607827.3616838",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Shenbi: accelerating video diffusion models with INT8-attention",
+      "url": "https://doi.org/10.1007/s11432-025-4915-9",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Attention-Driven Training-Free Efficiency Enhancement of Diffusion Models",
+      "url": "https://doi.org/10.1109/cvpr52733.2024.01522",
+      "year": "2024",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "MotionFlow: Attention-Driven Motion Transfer in Video Diffusion Models",
+      "url": "https://doi.org/10.1609/aaai.v40i10.37750",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low-Light Image Enhancement via Feature Restoration",
+      "url": "https://doi.org/10.1109/icassp43922.2022.9747174",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Multi-Feature Guided Low-Light Image Enhancement",
+      "url": "https://doi.org/10.3390/app11115055",
+      "year": "2021",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Multi-feature learning for low-light image enhancement",
+      "url": "https://doi.org/10.1117/12.2572880",
+      "year": "2020",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Feature Fusion Network for Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1088/1742-6596/2010/1/012117",
+      "year": "2021",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Multi-Scale Feature Guided Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/icip42928.2021.9506785",
+      "year": "2021",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low-light image enhancement based on multilevel feature fusion",
+      "url": "https://doi.org/10.1117/12.3092829",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low-light image enhancement via multistage feature fusion network",
+      "url": "https://doi.org/10.1117/1.jei.31.6.063050",
+      "year": "2022",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Low-Light Image Enhancement Based on Bidirectional Feature Fusion",
+      "url": "https://doi.org/10.1109/nnice64954.2025.11063796",
+      "year": "2025",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Spatio-Spectral Feature Fusion for Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1109/lsp.2021.3118640",
+      "year": "2021",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "AFFLIE: Adaptive feature fusion for low-light image enhancement",
+      "url": "https://doi.org/10.1016/j.displa.2026.103340",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Compute Only 16 Tokens in One Timestep: Accelerating Diffusion Transformers with Cluster-Driven Feature Caching",
+      "url": "https://arxiv.org/abs/2509.10312v1",
+      "year": "2025",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ],
+        "跳算": [
+          "acceleration"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "From Reusing to Forecasting: Accelerating Diffusion Models with TaylorSeers",
+      "url": "https://arxiv.org/abs/2503.06923v2",
+      "year": "2025",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ],
+        "跳算": [
+          "acceleration"
+        ],
+        "等价性": [
+          "lossless"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "LinCa: Accelerating Diffusion Models via Learnable Decomposed Feature Caching",
+      "url": "https://arxiv.org/abs/2608.17973v1",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ],
+        "跳算": [
+          "acceleration"
+        ],
+        "等价性": [
+          "lossless"
+        ]
+      },
+      "sources": [
+        "arXiv",
+        "Crossref"
+      ]
+    },
+    {
+      "title": "LearniBridge: Learnable Calibration of Feature Caching for Diffusion Models Acceleration",
+      "url": "https://arxiv.org/abs/2606.26778v1",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ],
+        "跳算": [
+          "acceleration"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "DisCa: Accelerating Video Diffusion Transformers with Distillation-Compatible Learnable Feature Caching",
+      "url": "https://arxiv.org/abs/2602.05449v3",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ],
+        "跳算": [
+          "acceleration"
+        ],
+        "等价性": [
+          "lossless"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "OmniCache: Multidimensional Hierarchical Feature Caching For Diffusion Models",
+      "url": "https://arxiv.org/abs/2607.23844v1",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching",
+          "reuse"
+        ],
+        "跳算": [
+          "redundant computation"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "FreqCa: Accelerating Diffusion Models via Frequency-Aware Caching",
+      "url": "https://arxiv.org/abs/2510.08669v1",
+      "year": "2025",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ],
+        "跳算": [
+          "skipping"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Model Reveals What to Cache: Profiling-Based Feature Reuse for Video Diffusion Models",
+      "url": "https://arxiv.org/abs/2504.03140v2",
+      "year": "2025",
+      "hits": {
+        "缓存": [
+          "feature caching",
+          "reuse"
+        ],
+        "跳算": [
+          "acceleration"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Accelerating Frequency Domain Diffusion Models with Error-Feedback Event-Driven Caching",
+      "url": "https://arxiv.org/abs/2604.22901v2",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "ReCache: Learning Budget-Aware Caching Schedules for Diffusion Models via REINFORCE",
+      "url": "https://arxiv.org/abs/2606.06060v1",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching",
+          "reuse"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "LESA: Learnable Stage-Aware Predictors for Diffusion Model Acceleration",
+      "url": "https://arxiv.org/abs/2602.20497v3",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ],
+        "跳算": [
+          "acceleration"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Efficient Concept Unlearning in Latent Diffusion Models via Feature Caching",
+      "url": "https://doi.org/10.1007/978-3-032-31920-3_37",
+      "year": "2026",
+      "hits": {
+        "缓存": [
+          "feature caching"
+        ]
+      },
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Accelerating Diffusion Models via Equal-Risk Caching",
+      "url": "https://doi.org/10.1007/978-3-032-37044-0_11",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Feature Machine Unlearning in Diffusion Models",
+      "url": "https://doi.org/10.1007/978-981-95-6419-4_18",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "OTCache: Optimal Transport for Geometry-Aware Caching in Diffusion Models",
+      "url": "https://doi.org/10.1007/978-3-032-37467-7_18",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "Unified Adaptive Quantization and Representation-Aware Caching for Diffusion Models",
+      "url": "https://doi.org/10.1109/spcom71105.2026.11623033",
+      "year": "2026",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    },
+    {
+      "title": "CAPformer: Compression-Aware Pre-trained Transformer for Low-Light Image Enhancement",
+      "url": "https://arxiv.org/abs/2407.07056v2",
+      "year": "2024",
+      "hits": {
+        "等价性": [
+          "lossless"
+        ]
+      },
+      "sources": [
+        "arXiv"
+      ]
+    },
+    {
+      "title": "Fusion-Based Low-Light Image Enhancement",
+      "url": "https://doi.org/10.1007/978-3-031-27077-2_10",
+      "year": "2023",
+      "hits": {},
+      "sources": [
+        "Crossref"
+      ]
+    }
+  ]
+}

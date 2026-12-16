@@ -1,0 +1,45 @@
+{
+  "idea": "DDIM 反演后按时间步逆序消费上采样块的输出投影，计算不满足条件时回到原注入路径，验证免重算的损失与时间界限。",
+  "topic": "diffusion models",
+  "seeds": [
+    "feature injection",
+    "self attention injection",
+    "attention caching",
+    "lossless acceleration",
+    "DDIM inversion",
+    "redundant computation"
+  ],
+  "neighbors": [
+    "diffusion editing",
+    "diffusion inversion",
+    "low light image enhancement"
+  ],
+  "features": {
+    "反演": [
+      "DDIM inversion",
+      "inversion"
+    ],
+    "跨阶段注入": [
+      "feature injection",
+      "self attention injection",
+      "attention injection"
+    ],
+    "免计算": [
+      "skip attention",
+      "bypass",
+      "redundant computation",
+      "skipping"
+    ],
+    "投影缓存": [
+      "output projection",
+      "feature caching",
+      "attention caching",
+      "feature reuse"
+    ],
+    "无损核对": [
+      "lossless",
+      "exact",
+      "equivalent"
+    ]
+  }
+}
