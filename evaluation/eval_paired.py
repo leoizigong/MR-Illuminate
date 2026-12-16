@@ -9,7 +9,6 @@ from typing import Dict, List, Sequence
 
 import cv2
 import numpy as np
-import pyiqa
 from skimage import img_as_ubyte
 
 import torch
@@ -137,6 +136,7 @@ def convert_to_tensor(image: np.ndarray, device: torch.device) -> torch.Tensor:
 
 def build_lpips_metric(device: torch.device):
     """Create the LPIPS metric once and reuse it across all images."""
+    import pyiqa
     return pyiqa.create_metric("lpips", device=device)
 
 
