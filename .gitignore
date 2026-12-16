@@ -1,0 +1,11 @@
+/tmp/
+/vae-ckpt/*.ckpt
+/vae-ckpt/*.pt
+/vae-ckpt/*.part
+/weights/
+/data/
+/output/
+__pycache__/
+*.pyc
+.venv/
+/course/live/

@@ -1,3 +1,4 @@
+"""DDIM 反演和采样共用的上采样块注意力钩子。"""
 # Derived from https://github.com/MichalGeyer/pnp-diffusers/blob/main/pnp_utils.py
 # Derived from https://github.com/huggingface/diffusers
 import os
@@ -12,7 +13,7 @@ import xformers
 
 @torch.no_grad()
 def seed_everything(seed):
-    """Seed all random number generators."""
+    """统一设置 PyTorch、CUDA、Python 和 NumPy 随机种子。"""
     torch.manual_seed(seed)
     torch.cuda.manual_seed(seed)
     random.seed(seed)
@@ -20,7 +21,7 @@ def seed_everything(seed):
 
 @torch.no_grad()
 def register_time(unet, t):
-    """Register the current diffusion timestep in UNet attention layers."""
+    """在上采样块写入扩散时间步，供缓存索引使用。"""
     up_res_dict = {1: [0, 1, 2], 2: [0, 1, 2], 3: [0, 1, 2]}
     for res in up_res_dict:
         for block in up_res_dict[res]:
@@ -31,7 +32,7 @@ def register_time(unet, t):
 
 @torch.no_grad()
 def attention_feature_capture(self, hidden_states, encoder_hidden_states=None, attention_mask=None, scale=1.0, temb=None):
-        """Run attention and capture self-attention features during inversion."""
+        """反演时提取自注意力的输出投影前特征。"""
         is_cross = encoder_hidden_states is not None
         residual = hidden_states
 
@@ -70,6 +71,7 @@ def attention_feature_capture(self, hidden_states, encoder_hidden_states=None, a
         key = self.head_to_batch_dim(key).contiguous()
         value = self.head_to_batch_dim(value).contiguous()
         
+        # 按头执行缩放点积注意力，再把头维重新合并。交叉注意力继续使用文本上下文。
         hidden_states = xformers.ops.memory_efficient_attention(
             query, key, value, attn_bias=attention_mask, op=self.processor.attention_op, scale=self.scale
         )
@@ -81,6 +83,7 @@ def attention_feature_capture(self, hidden_states, encoder_hidden_states=None, a
                 pass
             else:
                 key = (self.place_in_unet, self.attn_name_value, self.t, self.res, self.block)
+                # 式 (2) 的实现保留合头后的注意力结果，未单独存储 Q、K、V。
                 self.our_pipeline.attention_feature_buffer[key] = hidden_states.detach()
 
         hidden_states = self.to_out[0](hidden_states)
@@ -98,8 +101,9 @@ def attention_feature_capture(self, hidden_states, encoder_hidden_states=None, a
 
 @torch.no_grad()
 def register_attention_feature_capture(model, injection_schedule):
-    """Replace UNet attention forward with capture mode."""
+    """将选中层的前向函数切换到捕获模式。"""
     with torch.no_grad():
+        # 只挂载三个上采样阶段，每个阶段三个子块。attn2 的交叉注意力不注入。
         res_dict = {0: [], 1: [0, 1, 2], 2: [0, 1, 2], 3: [0, 1, 2]}
         for res in res_dict:
             for block in res_dict[res]:
@@ -115,7 +119,7 @@ def register_attention_feature_capture(model, injection_schedule):
 
 @torch.no_grad()
 def attention_feature_injection(self, hidden_states, encoder_hidden_states=None, attention_mask=None, scale=1.0, temb=None):
-        """Run attention and inject stored self-attention features during sampling."""
+        """执行采样注意力，并在自注意力输出投影之前注入反演特征。"""
         is_cross = encoder_hidden_states is not None
         residual = hidden_states
 
@@ -154,6 +158,7 @@ def attention_feature_injection(self, hidden_states, encoder_hidden_states=None,
         key = self.head_to_batch_dim(key).contiguous()
         value = self.head_to_batch_dim(value).contiguous()
         
+        # 按头执行缩放点积注意力，再把头维重新合并。交叉注意力继续使用文本上下文。
         hidden_states = xformers.ops.memory_efficient_attention(
             query, key, value, attn_bias=attention_mask, op=self.processor.attention_op, scale=self.scale
         )
@@ -166,6 +171,7 @@ def attention_feature_injection(self, hidden_states, encoder_hidden_states=None,
             else:
                 key = (self.place_in_unet, self.attn_name_value, self.t, self.res, self.block)
                 hidden_states_inject = self.our_pipeline.attention_feature_buffer.get(key, None)
+                # 式 (2)：本仓库默认单图推理时，此句覆盖前面计算的整张自注意力输出。
                 hidden_states[0] = hidden_states_inject
 
 
@@ -184,8 +190,9 @@ def attention_feature_injection(self, hidden_states, encoder_hidden_states=None,
 
 @torch.no_grad()
 def register_attention_feature_injection(model, injection_schedule):
-    """Replace UNet attention forward with injection mode."""
+    """将选中层的前向函数切换到注入模式。"""
     with torch.no_grad():
+        # 只挂载三个上采样阶段，每个阶段三个子块。attn2 的交叉注意力不注入。
         res_dict = {0: [], 1: [0, 1, 2], 2: [0, 1, 2], 3: [0, 1, 2]}
         for res in res_dict:
             for block in res_dict[res]:

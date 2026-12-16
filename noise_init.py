@@ -1,3 +1,4 @@
+"""潜变量分布调制函数。主流程只调用标准 AdaIN。"""
 # Derived from https://github.com/YBZh/EFDM/blob/main/ArbitraryStyleTransfer/function.py
 
 import torch
@@ -5,10 +6,12 @@ from skimage.exposure import match_histograms
 import numpy as np
 
 def calc_mean_std(feat, eps=1e-5):
+    """计算逐样本逐通道的均值和标准差，返回 N×C×1×1 张量。"""
     # eps is a small value added to the variance to avoid divide-by-zero.
     size = feat.size()
     assert (len(size) == 4)
     N, C = size[:2]
+    # 式 (1)：对 N×C×H×W 张量的空间维求方差，加稳定项再开方。
     feat_var = feat.view(N, C, -1).var(dim=2) + eps
     feat_std = feat_var.sqrt().view(N, C, 1, 1)
     feat_mean = feat.view(N, C, -1).mean(dim=2).view(N, C, 1, 1)
@@ -16,28 +19,34 @@ def calc_mean_std(feat, eps=1e-5):
 
 
 def adaptive_instance_normalization(content_feat, style_feat):
+    """用风格统计量调制内容特征，对应式 (1)。两者只需批量和通道数匹配。"""
     assert (content_feat.size()[:2] == style_feat.size()[:2])
     size = content_feat.size()
     style_mean, style_std = calc_mean_std(style_feat)
     content_mean, content_std = calc_mean_std(content_feat)
 
+    # 先减去内容均值，消除每个通道的整体偏置。
     normalized_feat = (content_feat - content_mean.expand(
         size)) / content_std.expand(size)
+    # 式 (1)：按风格通道的标准差和均值重新缩放，保留内容的空间排列。
     return normalized_feat * style_std.expand(size) + style_mean.expand(size)
 
 ## AdaMean
 def adaptive_mean_normalization(content_feat, style_feat):
+    """仅替换通道均值。"""
     assert (content_feat.size()[:2] == style_feat.size()[:2])
     size = content_feat.size()
     style_mean, style_std = calc_mean_std(style_feat)
     content_mean, content_std = calc_mean_std(content_feat)
 
+    # 先减去内容均值，消除每个通道的整体偏置。
     normalized_feat = (content_feat - content_mean.expand(
         size))
     return normalized_feat + style_mean.expand(size)
 
 ## AdaStd
 def adaptive_std_normalization(content_feat, style_feat):
+    """仅调整通道标准差。"""
     assert (content_feat.size()[:2] == style_feat.size()[:2])
     size = content_feat.size()
     style_mean, style_std = calc_mean_std(style_feat)
@@ -48,6 +57,7 @@ def adaptive_std_normalization(content_feat, style_feat):
 
 ## EFDM
 def exact_feature_distribution_matching(content_feat, style_feat):
+    """用内容的排序索引匹配风格特征的经验分布。"""
     assert (content_feat.size() == style_feat.size())
     B, C, W, H = content_feat.size(0), content_feat.size(1), content_feat.size(2), content_feat.size(3)
     value_content, index_content = torch.sort(content_feat.view(B,C,-1))  # sort conduct a deep copy here.
@@ -59,6 +69,7 @@ def exact_feature_distribution_matching(content_feat, style_feat):
 
 ## HM
 def histogram_matching(content_feat, style_feat):
+    """借助直方图匹配替换特征值，主流程未启用。"""
     assert (content_feat.size() == style_feat.size())
     B, C, W, H = content_feat.size(0), content_feat.size(1), content_feat.size(2), content_feat.size(3)
     x_view = content_feat.view(-1, W,H)
@@ -71,6 +82,7 @@ def histogram_matching(content_feat, style_feat):
 
 
 def _calc_feat_flatten_mean_std(feat):
+    """展平三通道特征并计算逐通道统计量。"""
     # takes 3D feat (C, H, W), return mean and std of array within channels
     assert (feat.size()[0] == 3)
     assert (isinstance(feat, torch.FloatTensor))
@@ -81,11 +93,13 @@ def _calc_feat_flatten_mean_std(feat):
 
 
 def _mat_sqrt(x):
+    """通过奇异值分解构造矩阵平方根。"""
     U, D, V = torch.svd(x)
     return torch.mm(torch.mm(U, D.pow(0.5).diag()), V.t())
 
 
 def coral(source, target):
+    """利用相关矩阵对齐三通道源特征和目标特征。"""
     # assume both source and target are 3D array (C, H, W)
     # Note: flatten -> f
 

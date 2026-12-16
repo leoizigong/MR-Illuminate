@@ -1,3 +1,4 @@
+"""MR. Illuminate 原始推理入口。注释中的式号和图号对应 CVPR 2026 终稿。"""
 # Derived from https://github.com/MichalGeyer/pnp-diffusers/blob/main/pnp.py
 # Derived from https://github.com/huggingface/diffusers
 from __future__ import annotations
@@ -44,7 +45,7 @@ VALID_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
 
 @dataclass(frozen=True)
 class InferenceConfig:
-    """Inference settings for zero-shot low-light enhancement."""
+    """零样本低光增强配置。"""
 
     checkpoint_path: str
     seed: int = 1
@@ -60,7 +61,7 @@ class InferenceConfig:
     enable_xformers: bool = True
 
     def validated(self) -> "InferenceConfig":
-        """Return a validated copy of the config."""
+        """校验路径、推理步数和设备，返回规范化的配置副本。"""
         checkpoint_path = str(Path(self.checkpoint_path).expanduser().resolve())
         img_dir_path = str(Path(self.img_dir_path).expanduser().resolve())
         save_dir = str(Path(self.save_dir).expanduser().resolve())
@@ -113,7 +114,7 @@ class InferenceConfig:
 
 
 class DiffusionPriorEnhancer(nn.Module):
-    """Inference module for zero-shot low-light enhancement."""
+    """封装反演、噪声调制、注入和重建过程。"""
 
     def __init__(self, config: InferenceConfig) -> None:
         super().__init__()
@@ -142,13 +143,13 @@ class DiffusionPriorEnhancer(nn.Module):
         self._freeze_modules()
 
     def _autocast_context(self):
-        """Return autocast on CUDA and no-op on CPU."""
+        """返回原版 CUDA 自动混合精度上下文，CPU 端不做转换。"""
         if self.device.type == "cuda":
             return torch.autocast(device_type="cuda", dtype=torch.float32)
         return nullcontext()
 
     def _build_pipeline(self) -> StableDiffusionPipeline:
-        """Load Stable Diffusion and swap in the custom VAE."""
+        """加载 Stable Diffusion，将其默认 VAE 替换为配套模型。"""
         custom_vae = self._load_custom_vae()
 
         LOGGER.info("Loading diffusion pipeline: %s", DEFAULT_MODEL_ID)
@@ -172,7 +173,7 @@ class DiffusionPriorEnhancer(nn.Module):
         return pipeline
 
     def _load_custom_vae(self) -> AutoencoderKL:
-        """Load the custom VAE checkpoint for reconstruction."""
+        """筛选 QuadPrior 检查点中以 my_vae. 开头的参数。"""
         checkpoint_path = self.config.checkpoint_path
         LOGGER.info("Loading custom VAE checkpoint: %s", checkpoint_path)
 
@@ -219,27 +220,27 @@ class DiffusionPriorEnhancer(nn.Module):
         return vae
 
     def _freeze_modules(self) -> None:
-        """Disable gradients for all inference modules."""
+        """切换到评估模式并冻结所有推理参数。"""
         for module in (self.vae, self.text_encoder, self.unet):
             module.eval()
             for parameter in module.parameters():
                 parameter.requires_grad = False
 
     def _clear_cuda_cache(self) -> None:
-        """Clear cached GPU memory when using CUDA."""
+        """尝试释放分配器中未占用的 CUDA 缓存。"""
         if self.device.type == "cuda":
             torch.cuda.empty_cache()
 
     @staticmethod
     def _rounded_up_to_multiple(value: int, multiple: int) -> int:
-        """Round a positive integer up to the nearest multiple."""
+        """向上取到给定整数的倍数。"""
         if value <= 0:
             raise ValueError("Expected a positive integer.")
         return ((value + multiple - 1) // multiple) * multiple
 
     @staticmethod
     def _iter_image_paths(directory: Union[str, Path]) -> Iterator[Path]:
-        """Yield supported image files in sorted order."""
+        """按名称顺序产生支持的图像路径。"""
         directory = Path(directory)
         for path in sorted(directory.iterdir()):
             if path.is_file() and path.suffix.lower() in VALID_IMAGE_SUFFIXES:
@@ -247,7 +248,7 @@ class DiffusionPriorEnhancer(nn.Module):
 
     @torch.no_grad()
     def _encode_text(self, prompt: str, negative_prompt: str) -> torch.Tensor:
-        """Encode prompt and negative prompt into text embeddings."""
+        """将正、负提示词分别编码，按负、正顺序拼接。"""
         prompt_tokens = self.tokenizer(
             prompt,
             padding="max_length",
@@ -277,7 +278,7 @@ class DiffusionPriorEnhancer(nn.Module):
         self,
         image_path: Union[str, Path],
     ) -> Tuple[np.ndarray, torch.Tensor]:
-        """Load an RGB image, resize to /8, and optionally brighten it."""
+        """读取 RGB 图像，向上对齐到 8 的倍数，必要时提亮。"""
         image_path = Path(image_path)
 
         try:
@@ -299,6 +300,7 @@ class DiffusionPriorEnhancer(nn.Module):
             image = image.resize((resized_width, resized_height), Image.LANCZOS)
 
         image_np = np.array(image)
+        # 论文第 4 节：仅在整体均值低于 30 且非零时提亮，超出 255 的值截断。
         current_average = float(np.mean(image_np))
 
         if current_average > 0.0 and current_average < self.config.target_avg:
@@ -314,17 +316,18 @@ class DiffusionPriorEnhancer(nn.Module):
 
     @torch.no_grad()
     def _encode_image(self, image_tensor: torch.Tensor) -> torch.Tensor:
-        """Encode an image tensor into latent space."""
+        """经 QuadPrior 编码并保留解码时用到的隐藏特征。"""
         with self._autocast_context():
             normalized = 2.0 * image_tensor - 1.0
             posterior = self.pipeline.vae.encode(normalized)
             self.autoencoder_hidden_states = posterior[1]
+            # 图 3：取后验均值而非随机采样，按 SD 1.5 的比例映射到扩散空间。
             latents = posterior[0].mean * self.scale_factor
         return latents
 
     @torch.no_grad()
     def _decode_latents(self, latents: torch.Tensor) -> np.ndarray:
-        """Decode latents back into uint8 BGR images."""
+        """将潜变量解码并转成 OpenCV 使用的 uint8 BGR 图像。"""
         with self._autocast_context():
             latents = latents[0].unsqueeze(0)
             latents = latents / self.scale_factor
@@ -346,7 +349,7 @@ class DiffusionPriorEnhancer(nn.Module):
         dtype: Optional[torch.dtype] = None,
         layout: Optional[torch.layout] = None,
     ) -> torch.Tensor:
-        """Generate random latent noise for one or more samples."""
+        """为单张或多张图像生成随机潜变量。"""
         output_device = device or self.device
         dtype = dtype or torch.float32
         layout = layout or torch.strided
@@ -386,7 +389,8 @@ class DiffusionPriorEnhancer(nn.Module):
         latents: torch.Tensor,
         condition_embeddings: torch.Tensor,
     ) -> torch.Tensor:
-        """Run DDIM inversion and store the final noisy latent."""
+        """沿 DDIM 时间表逆行，保留反演末端噪声潜变量。"""
+        # 反演从低噪声走向高噪声，时间索引与随后采样相反。
         timesteps = list(reversed(self.scheduler.timesteps.tolist()))
 
         with self._autocast_context():
@@ -431,6 +435,7 @@ class DiffusionPriorEnhancer(nn.Module):
                     encoder_hidden_states=repeated_condition,
                 ).sample
 
+                # 先用前一时刻的信号和噪声系数估计干净潜变量，再按当前系数组合。
                 predicted_x0 = (latents - sigma_prev * noise_prediction) / mu_prev
                 latents = mu_t * predicted_x0 + sigma_t * noise_prediction
 
@@ -444,7 +449,7 @@ class DiffusionPriorEnhancer(nn.Module):
         timestep: int,
         latent_shape: torch.Size,
     ) -> torch.Tensor:
-        """Apply AdaIN to the stored inverted latent for sampling init."""
+        """按式 (1) 用 AdaIN 调制反演潜变量，作为去噪起点。"""
         latent_key = ("noisy_latents", timestep)
         if latent_key not in self.attention_feature_buffer:
             raise KeyError(
@@ -453,6 +458,7 @@ class DiffusionPriorEnhancer(nn.Module):
 
         latent = self.attention_feature_buffer[latent_key]
 
+        # 式 (1) 的风格统计来自固定种子 145 的高斯样本，与命令行 seed 分离。
         style_generator = torch.Generator(device=self.device.type).manual_seed(145)
         style_latent = self._random_latent(
             shape=latent_shape,
@@ -465,7 +471,7 @@ class DiffusionPriorEnhancer(nn.Module):
 
     @torch.no_grad()
     def _sample_latents(self, latents: torch.Tensor) -> torch.Tensor:
-        """Run DDIM sampling with attention-based refinement."""
+        """逐步执行带自注意力注入的 DDIM 采样。"""
         text_embeddings = self._encode_text(
             self.config.prompt,
             self.config.negative_prompt,
@@ -482,6 +488,7 @@ class DiffusionPriorEnhancer(nn.Module):
                 if timestep_value == first_timestep:
                     latent_input = self._prepare_initial_sampling_latent(
                         timestep=timestep_value,
+                        # 原代码的风格样本固定为 64×64。只使用各通道统计量，不要求与内容空间尺寸一致。
                         latent_shape=torch.Size([1, 4, 64, 64]) #latents.shape,
                     )
                 else:
@@ -503,7 +510,7 @@ class DiffusionPriorEnhancer(nn.Module):
 
     @torch.no_grad()
     def process(self, image_path: Union[str, Path]) -> np.ndarray:
-        """Enhance a single image and return the resulting BGR uint8 image."""
+        """增强一张图片并返回原尺寸的 BGR 像素数组。"""
         self.scheduler.set_timesteps(self.config.n_timesteps, device=self.device)
         self.attention_feature_buffer.clear()
         self.should_resize_output_back = False
@@ -514,6 +521,7 @@ class DiffusionPriorEnhancer(nn.Module):
 
         inversion_text_embeddings = self._encode_text("", "")[1].unsqueeze(0)
 
+        # 图 3 的反演阶段：记录上采样块内自注意力的中间输出。
         register_attention_feature_capture(self, self.scheduler.timesteps)
         inverted_latents = self._invert_latents(
             image_latents,
@@ -523,6 +531,7 @@ class DiffusionPriorEnhancer(nn.Module):
         del image_tensor
         self._clear_cuda_cache()
 
+        # 式 (2)：采样阶段按反演时的时间和层号匹配自注意力特征。
         register_attention_feature_injection(self, self.scheduler.timesteps)
         sampled_latents = self._sample_latents(inverted_latents)
 
@@ -538,7 +547,7 @@ class DiffusionPriorEnhancer(nn.Module):
 
 
 def find_image_paths(directory: Union[str, Path]) -> list[Path]:
-    """Collect supported image files from a directory."""
+    """收集目录内支持的图像。"""
     return list(DiffusionPriorEnhancer._iter_image_paths(directory))
 
 
@@ -547,7 +556,7 @@ def save_output_image(
     input_path: Union[str, Path],
     image: np.ndarray,
 ) -> Path:
-    """Save an output image using the original filename."""
+    """沿用输入文件名保存增强图。"""
     output_dir = Path(output_dir)
     input_path = Path(input_path)
 
@@ -562,7 +571,7 @@ def save_output_image(
 
 
 def scale_image_to_mean(image: np.ndarray, target_mean: float = 90.0) -> np.ndarray:
-    """Return a brightness-scaled uint8 image whose mean approaches target_mean."""
+    """按目标平均亮度对照缩放，溢出像素会被截断。"""
     current_mean = float(np.mean(image))
     if current_mean <= 0.0:
         return image.copy()
@@ -573,7 +582,7 @@ def scale_image_to_mean(image: np.ndarray, target_mean: float = 90.0) -> np.ndar
 
 
 def load_input_image_for_saving(image_path: Union[str, Path]) -> np.ndarray:
-    """Load an input image as uint8 BGR for OpenCV-based saving."""
+    """读取原始输入，转为 OpenCV 使用的 BGR 通道顺序。"""
     image_path = Path(image_path)
 
     try:
@@ -586,7 +595,7 @@ def load_input_image_for_saving(image_path: Union[str, Path]) -> np.ndarray:
 
 
 def run_inference(config: InferenceConfig) -> None:
-    """Run enhancement on all supported images in the input directory."""
+    """遍历输入目录，分别保存增强结果和亮度缩放对照。"""
     seed_everything(config.seed)
     model = DiffusionPriorEnhancer(config)
 
@@ -621,7 +630,7 @@ def run_inference(config: InferenceConfig) -> None:
 
 
 def parse_args() -> InferenceConfig:
-    """Parse CLI arguments into an inference config."""
+    """把命令行参数解析为推理配置。"""
     parser = argparse.ArgumentParser(
         description="MR. Illuminate inference."
     )
@@ -685,7 +694,7 @@ def parse_args() -> InferenceConfig:
 
 
 def configure_logging() -> None:
-    """Configure console logging."""
+    """设定日志级别和时间格式。"""
     logging.basicConfig(
         level=logging.INFO,
         format="[%(asctime)s] [%(levelname)s] %(message)s",
