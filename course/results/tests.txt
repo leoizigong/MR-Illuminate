@@ -1,0 +1,15 @@
+low light image enhancement diffusion {'arXiv': 2, 'Crossref': 2} + 1
+test_dedup (__main__.Discovery.test_dedup) ... ok
+low light image enhancement diffusion {'arXiv': '失败 TimeoutError ', 'Crossref': '失败 TimeoutError '} + 0
+test_fail (__main__.Discovery.test_fail) ... ok
+test_planner (__main__.Discovery.test_planner) ... ok
+test_snapshots (__main__.Discovery.test_snapshots) ... ok
+test_consume (__main__.Replay.test_consume) ... ok
+test_gate (__main__.Replay.test_gate) ... ok
+test_gpu_logs (__main__.Replay.test_gpu_logs) ... ok
+test_missing_pair (__main__.Replay.test_missing_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.048s
+
+OK

@@ -1,4 +1,6 @@
 """合并查新分支，标记最有可能推翻候选创新的证据，生成可复核的文献矩阵。"""
+import argparse
+from pathlib import Path
 import csv
 from collections import Counter
 from agent import HERE, read, normalize
@@ -32,11 +34,14 @@ def rank(runs):
 
 
 def main():
-    runs=[(d,read(HERE/d/"search.json")) for d in ("evidence","efficiency")]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=HERE, help="包含 evidence 和 efficiency 两个检索目录的路径")
+    root = parser.parse_args().root
+    runs=[(d,read(root/d/"search.json")) for d in ("evidence","efficiency")]
     records=rank(runs)
     if not records:
         raise SystemExit("无文献可供分析")
-    with (HERE/"matrix.csv").open("w",newline="",encoding="utf8") as f:
+    with (root/"matrix.csv").open("w",newline="",encoding="utf8") as f:
         w=csv.DictWriter(f,fieldnames=list(records[0]))
         w.writeheader()
         w.writerows(records)
@@ -59,7 +64,7 @@ def main():
                      (f"先看 [{subset[0]['title']}]({subset[0]['url']})。" if subset else "需要扩大同义词范围。"))
     lines+=["","## 从线索到可证伪实验","",
        "固定相同权重、时间步和输入，比较原版、只跳过注意力、再跳过输出投影。任何通道出现像素差异，都需撤回该配置的逐像素等价结论。实测提速若小于波动，只报告操作数变化。"]
-    (HERE/"prior_art.md").write_text("\n".join(lines)+"\n",encoding="utf8")
+    (root/"prior_art.md").write_text("\n".join(lines)+"\n",encoding="utf8")
     print(len(records),counts,all_hits)
 
 

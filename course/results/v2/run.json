@@ -1,0 +1,26 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.8.0+cu129",
+  "cuda": "12.9",
+  "python": "3.11.15",
+  "diffusers": "0.17.1",
+  "xformers": "0.0.32.post2",
+  "transformers": "4.30.2",
+  "numpy": "1.26.4",
+  "opencv": "5.0.0",
+  "args": {
+    "sd": "../sd15",
+    "ckpt": "vae-ckpt/vae16.pt",
+    "images": "data/v2/low",
+    "out": "output/v2",
+    "modes": [
+      "base",
+      "projected"
+    ],
+    "limit": null,
+    "repeats": 1,
+    "steps": 25,
+    "cap": 0.37,
+    "warmup": true
+  }
+}
